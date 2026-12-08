@@ -1,0 +1,465 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — purple-anchor sidebar, clean white cards,
+ * four bold accents (coral, purple, yellow, green). All oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-accent-coral: var(--accent-coral);
+  --color-accent-coral-soft: var(--accent-coral-soft);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-purple-soft: var(--accent-purple-soft);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-yellow-soft: var(--accent-yellow-soft);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-soft: var(--accent-green-soft);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-indigo-soft: var(--accent-indigo-soft);
+  --color-accent-rose: var(--accent-rose);
+  --color-accent-rose-soft: var(--accent-rose-soft);
+  --color-depth-excellent: var(--depth-excellent);
+  --color-depth-strong: var(--depth-strong);
+  --color-depth-developing: var(--depth-developing);
+  --color-depth-needs-work: var(--depth-needs-work);
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Surfaces */
+  --background: oklch(0.98 0.005 270);
+  --foreground: oklch(0.2 0.03 270);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.03 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.03 270);
+
+  /* Brand — deep purple */
+  --primary: oklch(0.42 0.18 285);
+  --primary-foreground: oklch(0.99 0.005 270);
+  --primary-glow: oklch(0.55 0.2 285);
+
+  --secondary: oklch(0.95 0.04 285);
+  --secondary-foreground: oklch(0.35 0.12 285);
+
+  --accent: oklch(0.95 0.04 285);
+  --accent-foreground: oklch(0.35 0.12 285);
+
+  --muted: oklch(0.96 0.005 270);
+  --muted-foreground: oklch(0.5 0.02 270);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.99 0.01 270);
+
+  --border: oklch(0.93 0.005 270);
+  --input: oklch(0.93 0.005 270);
+  --ring: oklch(0.42 0.18 285);
+
+  /* Reference accent palette */
+  --accent-coral: oklch(0.72 0.17 25);
+  --accent-coral-soft: oklch(0.95 0.04 25);
+  --accent-purple: oklch(0.55 0.2 285);
+  --accent-purple-soft: oklch(0.95 0.04 285);
+  --accent-yellow: oklch(0.82 0.16 85);
+  --accent-yellow-soft: oklch(0.96 0.06 85);
+  --accent-green: oklch(0.7 0.17 150);
+  --accent-green-soft: oklch(0.95 0.05 150);
+  --accent-indigo: oklch(0.6 0.16 265);
+  --accent-indigo-soft: oklch(0.95 0.035 265);
+  --accent-rose: oklch(0.62 0.15 340);
+  --accent-rose-soft: oklch(0.95 0.035 340);
+
+  /* Interview-report score bands used by the spoken-answer depth visual. */
+  --depth-excellent: oklch(0.65 0.18 155);
+  --depth-strong: oklch(0.66 0.15 168);
+  --depth-developing: oklch(0.74 0.16 77);
+  --depth-needs-work: oklch(0.64 0.2 25);
+
+  /* Chart palette mirrors accents */
+  --chart-1: oklch(0.72 0.17 25);    /* coral */
+  --chart-2: oklch(0.55 0.2 285);    /* purple */
+  --chart-3: oklch(0.82 0.16 85);    /* yellow */
+  --chart-4: oklch(0.7 0.17 150);    /* green */
+  --chart-5: oklch(0.7 0.13 230);    /* sky */
+
+  /* Sidebar — deep purple panel */
+  --sidebar: oklch(0.32 0.1 285);
+  --sidebar-foreground: oklch(0.98 0.005 270);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: oklch(0.32 0.1 285);
+  --sidebar-accent: oklch(1 0 0 / 0.1);
+  --sidebar-accent-foreground: oklch(0.99 0.005 270);
+  --sidebar-border: oklch(1 0 0 / 0.12);
+  --sidebar-ring: oklch(1 0 0 / 0.4);
+
+  /* Background, gradients, shadows */
+  --gradient-app: linear-gradient(180deg, oklch(0.98 0.005 270) 0%, oklch(0.97 0.01 285) 100%);
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
+  --gradient-card: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(1 0 0) 100%);
+  --shadow-card: 0 8px 24px -12px oklch(0.32 0.1 285 / 0.18), 0 2px 6px -2px oklch(0.32 0.1 285 / 0.06);
+  --shadow-soft: 0 8px 24px -12px oklch(0.32 0.1 285 / 0.18), 0 2px 6px -2px oklch(0.32 0.1 285 / 0.06);
+  --shadow-glow: 0 8px 28px -10px oklch(0.42 0.18 285 / 0.45);
+}
+
+.dark {
+  --background: oklch(0.18 0.03 285);
+  --foreground: oklch(0.96 0.01 270);
+  --card: oklch(0.24 0.03 285);
+  --card-foreground: oklch(0.96 0.01 270);
+  --popover: oklch(0.24 0.03 285);
+  --popover-foreground: oklch(0.96 0.01 270);
+
+  --primary: oklch(0.62 0.2 285);
+  --primary-foreground: oklch(0.99 0.005 270);
+  --primary-glow: oklch(0.72 0.18 285);
+
+  --secondary: oklch(0.3 0.06 285);
+  --secondary-foreground: oklch(0.95 0.04 285);
+
+  --accent: oklch(0.3 0.06 285);
+  --accent-foreground: oklch(0.95 0.04 285);
+
+  --muted: oklch(0.26 0.03 285);
+  --muted-foreground: oklch(0.7 0.02 270);
+
+  --destructive: oklch(0.7 0.2 25);
+  --destructive-foreground: oklch(0.18 0.03 285);
+
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.62 0.2 285);
+
+  --accent-coral: oklch(0.72 0.17 25);
+  --accent-coral-soft: oklch(0.32 0.08 25);
+  --accent-purple: oklch(0.62 0.2 285);
+  --accent-purple-soft: oklch(0.32 0.08 285);
+  --accent-yellow: oklch(0.82 0.16 85);
+  --accent-yellow-soft: oklch(0.32 0.08 85);
+  --accent-green: oklch(0.7 0.17 150);
+  --accent-green-soft: oklch(0.3 0.08 150);
+  --accent-indigo: oklch(0.68 0.16 265);
+  --accent-indigo-soft: oklch(0.32 0.08 265);
+  --accent-rose: oklch(0.7 0.15 340);
+  --accent-rose-soft: oklch(0.32 0.08 340);
+  --depth-excellent: oklch(0.74 0.17 155);
+  --depth-strong: oklch(0.72 0.14 168);
+  --depth-developing: oklch(0.8 0.15 77);
+  --depth-needs-work: oklch(0.72 0.19 25);
+
+  --chart-1: oklch(0.72 0.17 25);
+  --chart-2: oklch(0.62 0.2 285);
+  --chart-3: oklch(0.82 0.16 85);
+  --chart-4: oklch(0.7 0.17 150);
+  --chart-5: oklch(0.7 0.13 230);
+
+  --sidebar: oklch(0.22 0.05 285);
+  --sidebar-foreground: oklch(0.96 0.01 270);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: oklch(0.22 0.05 285);
+  --sidebar-accent: oklch(1 0 0 / 0.08);
+  --sidebar-accent-foreground: oklch(0.96 0.01 270);
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  --sidebar-ring: oklch(1 0 0 / 0.3);
+
+  --gradient-app: linear-gradient(180deg, oklch(0.18 0.03 285) 0%, oklch(0.2 0.04 285) 100%);
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
+  --gradient-card: linear-gradient(180deg, oklch(0.24 0.03 285) 0%, oklch(0.24 0.03 285) 100%);
+  --shadow-card: 0 10px 28px -12px oklch(0 0 0 / 0.5), 0 2px 6px -2px oklch(0 0 0 / 0.3);
+  --shadow-soft: 0 10px 28px -12px oklch(0 0 0 / 0.5), 0 2px 6px -2px oklch(0 0 0 / 0.3);
+  --shadow-glow: 0 8px 28px -10px oklch(0.62 0.2 285 / 0.5);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+}
+
+[data-sidebar="sidebar"] {
+  background: linear-gradient(
+    180deg,
+    var(--sidebar) 0%,
+    color-mix(in oklch, var(--sidebar) 70%, var(--primary) 30%) 100%
+  );
+}
+
+/* ---------------------------------------------------------------
+ * Safari / WebKit hardening
+ * Conservative rules that fix common alignment + clipping issues
+ * without changing how things render in Chromium.
+ * ------------------------------------------------------------- */
+@supports (-webkit-hyphens: none) {
+  /* Grid/flex children must be allowed to shrink, otherwise long content
+     blows out the column in Safari and pushes siblings off-screen. */
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+
+  /* Prevent backdrop-filter from painting outside rounded corners on
+     Safari by forcing a compositing layer that is clipped to the radius. */
+  .backdrop-blur-xl,
+  .backdrop-blur-lg,
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  /* react-day-picker: ensure the day grid never overflows its container
+     even when the column is narrow. */
+  .rdp-month_grid,
+  .rdp table {
+    table-layout: fixed;
+    width: 100%;
+  }
+}
+
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---- Learn tab: interactive "Try it" zones ---- */
+@keyframes tryit-ring {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 22%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 0%, transparent); }
+}
+
+@utility tryit-idle {
+  animation: tryit-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility tryit-surface {
+  background-image:
+    radial-gradient(
+      color-mix(in oklab, var(--primary) 14%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 14px 14px;
+  background-position: -1px -1px;
+}
+
+/* Selectable text layer for rendered PDF pages (pdf.js). */
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  text-align: initial;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 1;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.pdf-text-layer > :not(.markedContent),
+.pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdf-text-layer .markedContent {
+  display: contents;
+}
+
+.pdf-text-layer span[role="img"] {
+  user-select: none;
+  cursor: default;
+}
+
+.pdf-text-layer ::selection {
+  background: color-mix(in oklab, var(--primary) 30%, transparent);
+  color: transparent;
+}
+
+/* --- AI examiner stage (viva / assessment interview room) --------------- */
+:root {
+  --stage-bg: linear-gradient(
+    155deg,
+    oklch(0.26 0.11 288) 0%,
+    oklch(0.2 0.08 285) 45%,
+    oklch(0.16 0.05 280) 100%
+  );
+  --stage-panel: oklch(1 0 0 / 0.09);
+  --stage-border: oklch(1 0 0 / 0.16);
+  --stage-accent: oklch(0.78 0.16 285);
+  --stage-live: oklch(0.8 0.15 160);
+  --shadow-stage-glass:
+    0 12px 36px -12px oklch(0.2 0.12 285 / 0.45), inset 0 1px 0 0 oklch(1 0 0 / 0.14);
+  --shadow-stage-inset:
+    inset 0 0 0 1px oklch(1 0 0 / 0.06), inset 0 20px 40px -24px oklch(0 0 0 / 0.9),
+    inset 0 -24px 48px -24px oklch(0 0 0 / 0.75);
+}
+
+@utility bg-stage {
+  background: var(--stage-bg);
+}
+
+@utility stage-panel {
+  background: var(--stage-panel);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--stage-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-stage-glass);
+}
+
+@utility stage-chip {
+  background: oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid oklch(1 0 0 / 0.14);
+  box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.1);
+}
+
+@utility stage-video-vignette {
+  box-shadow: var(--shadow-stage-inset);
+}
+
+@keyframes stageLivePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@utility live-pulse {
+  animation: stageLivePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes stagePulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@utility animate-pulse-ring {
+  animation: stagePulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes stageQuestionEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@utility question-enter {
+  animation: stageQuestionEnter 0.55s ease-out both;
+}
+
+/* Saved lesson notes painted back onto the reading column. */
+mark.lesson-highlight {
+  background: color-mix(in oklab, oklch(0.9 0.16 92) 45%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.05em 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background 0.3s ease;
+}
+
+mark.lesson-highlight-flash {
+  background: color-mix(in oklab, oklch(0.85 0.19 92) 85%, transparent);
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Venn diagram with both circles fully shaded">
+  <rect width="320" height="200" fill="#ffffff"/>
+  <circle cx="125" cy="100" r="62" fill="#6366f1" fill-opacity="0.85" stroke="#6366f1" stroke-width="2"/>
+  <circle cx="195" cy="100" r="62" fill="#6366f1" fill-opacity="0.85" stroke="#6366f1" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#334155" text-anchor="middle">
+    <text x="80" y="185">A</text><text x="240" y="185">B</text>
+  </g>
+</svg>

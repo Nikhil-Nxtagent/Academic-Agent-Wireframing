@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Table with a repeating group violating first normal form">
+  <rect width="640" height="320" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" font-size="13">
+    <text x="320" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">STUDENT_SUBJECTS</text>
+    <rect x="60" y="60" width="520" height="36" fill="#eef2ff" stroke="#6366f1"/>
+    <rect x="60" y="96" width="520" height="36" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="60" y="132" width="520" height="36" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="60" y="168" width="520" height="36" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="200" y1="60" x2="200" y2="204" stroke="#cbd5e1"/>
+    <line x1="330" y1="60" x2="330" y2="204" stroke="#cbd5e1"/>
+    <text x="75" y="84" font-weight="700" fill="#1e1b4b">student_id</text>
+    <text x="215" y="84" font-weight="700" fill="#1e1b4b">name</text>
+    <text x="345" y="84" font-weight="700" fill="#1e1b4b">subjects</text>
+    <text x="75" y="120" fill="#334155">S101</text><text x="215" y="120" fill="#334155">Vatsav</text><text x="345" y="120" fill="#b91c1c">DBMS, OS, CN</text>
+    <text x="75" y="156" fill="#334155">S102</text><text x="215" y="156" fill="#334155">Aisha</text><text x="345" y="156" fill="#b91c1c">DBMS, DSA</text>
+    <text x="75" y="192" fill="#334155">S103</text><text x="215" y="192" fill="#334155">Rahul</text><text x="345" y="192" fill="#b91c1c">CN</text>
+    <text x="320" y="245" text-anchor="middle" fill="#b91c1c" font-weight="600">The "subjects" column holds multiple values in one cell.</text>
+    <text x="320" y="268" text-anchor="middle" fill="#64748b">Which normal form does this table violate?</text>
+  </g>
+</svg>

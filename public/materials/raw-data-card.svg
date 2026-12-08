@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Raw unprocessed records list">
+  <rect width="320" height="200" fill="#ffffff"/>
+  <rect x="16" y="16" width="288" height="168" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#475569">
+    <text x="32" y="46">1043, 88, 2026-03-01</text>
+    <text x="32" y="70">1044, 61, 2026-03-01</text>
+    <text x="32" y="94">1045, 74, 2026-03-02</text>
+    <text x="32" y="118">1046, 39, 2026-03-02</text>
+    <text x="32" y="142">1047, 91, 2026-03-03</text>
+  </g>
+  <text x="32" y="172" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">unlabelled rows, no context</text>
+</svg>
